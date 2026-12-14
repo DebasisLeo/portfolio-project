@@ -2,10 +2,10 @@ import React, { useEffect, useRef } from 'react';
 import { FaGithub, FaLinkedin, FaFacebook, FaTwitter } from 'react-icons/fa';
 import { Typed } from 'react-typed';
 
-import 'aos/dist/aos.css'; 
+import 'aos/dist/aos.css';
 import AOS from 'aos';
 import D from '../assets/da.jpg';
-import Resume from '../assets/Resume.pdf'; 
+import Resume from '../assets/Resume.pdf';
 
 const Hero = () => {
     // Reference for Typed component
@@ -19,7 +19,7 @@ const Hero = () => {
             once: true,
         });
 
-        
+
         if (typedRef.current) {
             new Typed(typedRef.current, {
                 strings: [
@@ -87,13 +87,12 @@ const Hero = () => {
                     </a>
                 </div>
 
-               
+
                 <div className="space-x-4 mt-6 ">
                     <a
                         href={Resume}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="bg-blue-500 hover:bg-blue-600 px-6 py-2 rounded-full text-2xl font-semibold transition duration-300 shadow-lg"
+                        download="BIVAS_CV.pdf"
+                        className="inline-block bg-blue-500 hover:bg-blue-600 px-6 py-3 rounded-full text-lg md:text-xl font-semibold transition duration-300 shadow-lg hover:scale-105"
                     >
                         View My Resume
                     </a>
@@ -108,7 +107,7 @@ const Hero = () => {
                 {/* Profile Image */}
                 <div className="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden shadow-lg border-4 border-blue-500 relative z-10">
                     <img
-                        src={D} 
+                        src={D}
                         alt=""
                         className="w-full h-full object-cover"
                     />
@@ -119,7 +118,7 @@ const Hero = () => {
                 <div className="absolute -bottom-6 -left-6 w-24 h-24 rounded-full bg-gray-700 border-2 border-blue-500 animate-float"></div>
             </div>
 
-            
+
             <div
                 className="absolute bottom-6 text-center w-full flex justify-center"
                 data-aos="fade-up"

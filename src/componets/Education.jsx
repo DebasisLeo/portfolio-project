@@ -66,7 +66,7 @@ const Education = () => {
             Shahjalal University of Science and Technology, Sylhet
           </motion.h3>
           <p className="text-lg md:text-xl text-gray-300">
-            I am a <strong className="text-teal-400">4th semester</strong> student in the{" "}
+            I am a <strong className="text-teal-400">4th year 2nd semester</strong> student in the{" "}
             <strong className="text-blue-400 ">
               Department of Software Engineering
             </strong>.

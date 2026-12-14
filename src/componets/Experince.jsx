@@ -1,114 +1,147 @@
+
 import React from "react";
-import { FaLaptopCode, FaProjectDiagram } from "react-icons/fa";
+import {
+    FaLaptopCode,
+    FaBrain,
+    FaServer,
+    FaArrowUpRightFromSquare
+} from "react-icons/fa6";
 import { motion } from "framer-motion";
-import "aos/dist/aos.css";
 
 const Experience = () => {
-    // Animation variants
     const fadeIn = {
-        hidden: { opacity: 0 },
-        visible: { opacity: 1, transition: { duration: 1, ease: "easeOut" } },
-    };
-
-    const slideIn = {
-        hidden: { x: -100, opacity: 0 },
+        hidden: { opacity: 0, y: 30 },
         visible: {
-            x: 0,
             opacity: 1,
-            transition: { duration: 1.2, ease: "easeOut" },
+            y: 0,
+            transition: { duration: 0.8, ease: "easeOut" },
         },
     };
 
-    const textAnimate = {
-        hidden: { x: -50, opacity: 0, color: "#fff" },
+    const slideIn = {
+        hidden: { x: -50, opacity: 0 },
         visible: {
             x: 0,
             opacity: 1,
-            color: "#ffcc00",
-            transition: {
-                duration: 1,
-                ease: "easeOut",
-            },
+            transition: { duration: 0.9, ease: "easeOut" },
         },
     };
 
     return (
         <section
-            className="bg-gradient-to-r from-cyan-800 via-gray-800 to-gray-600 text-white py-16 md:py-24"
             id="experience"
+            className="bg-gradient-to-r from-cyan-950 via-gray-900 to-gray-800 text-white py-16 md:py-24"
         >
             <div className="container mx-auto px-6 md:px-12">
-                <div className="text-center mb-12">
-                    <motion.h2
-                        className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-400 to-teal-300 bg-clip-text text-transparent"
-                        initial="hidden"
-                        whileInView="visible"
-                        variants={fadeIn}
-                        viewport={{ once: true }}
-                    >
-                        My Experience
-                    </motion.h2>
-                </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                    {/* Text Content */}
+                {/* Section Heading */}
+                <motion.div
+                    className="text-center mb-14"
+                    initial="hidden"
+                    whileInView="visible"
+                    variants={fadeIn}
+                    viewport={{ once: true }}
+                >
+                    <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-cyan-400 to-teal-300 bg-clip-text text-transparent">
+                        Professional Experience
+                    </h2>
+                    <p className="text-gray-400 mt-4 text-lg">
+                        My professional journey and technical growth
+                    </p>
+                </motion.div>
+
+                <div className="max-w-5xl mx-auto">
                     <motion.div
-                        className="space-y-6"
+                        className="bg-gray-800/60 border border-cyan-700/40 rounded-2xl p-7 md:p-10 shadow-xl hover:border-cyan-400/60 transition duration-300"
                         initial="hidden"
                         whileInView="visible"
                         variants={slideIn}
                         viewport={{ once: true }}
                     >
-                        <motion.p
-                            className="text-lg md:text-xl text-gray-300"
-                            variants={textAnimate}
-                        >
-                            My journey in web development began when I was{" "}
-                            <strong>11 years old</strong>, inspired by my elder brother's
-                            remarkable work as a remote developer for a company in the United
-                            States.
-                        </motion.p>
-                        <motion.p
-                            className="text-lg md:text-xl text-gray-300"
-                            variants={textAnimate}
-                        >
-                            Initially, I assisted him with various projects, gaining hands-on
-                            experience and sharpening my skills. By the age of{" "}
-                            <strong>12</strong>, I started working on complete projects
-                            independently. This is one of the projects I contributed to:
-                        </motion.p>
-                       
-                        <motion.a
-                            href="https://fashionbarnshop.com/" 
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center text-3xl font-extrabold  space-x-2"
-                            animate={{
-                                x: [0, 10, 0], 
-                                color: ["#38bdf8", "#ff0000", "#38bdf8"], 
-                            }}
-                            transition={{
-                                duration: 2, 
-                                repeat: Infinity, 
-                                ease: "easeInOut", 
-                            }}
-                        >
-                            <FaProjectDiagram className="text-2xl" />
-                            <span>View the Project</span>
-                        </motion.a>
+                        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-5 mb-8">
 
+                            <div className="flex items-center gap-4">
+                                <div className="bg-cyan-500/10 p-4 rounded-xl">
+                                    <FaLaptopCode className="text-4xl text-cyan-400" />
+                                </div>
 
-                    </motion.div>
+                                <div>
+                                    <h3 className="text-2xl md:text-3xl font-bold text-white">
+                                        Backend AI Engineering Intern
+                                    </h3>
+                                    <p className="text-cyan-400 text-lg font-semibold mt-1">
+                                        FlyRank
+                                    </p>
+                                </div>
+                            </div>
 
-                   
-                    <motion.div
-                        className="flex justify-center md:justify-end"
-                        initial="hidden"
-                        whileInView="visible"
-                        variants={fadeIn}
-                        viewport={{ once: true }}
-                    >
-                        <FaLaptopCode className="text-9xl text-teal-300 animate-pulse" />
+                            <div className="md:text-right">
+                                <span className="inline-block px-4 py-2 rounded-full bg-green-500/10 text-green-400 border border-green-500/30 text-sm font-semibold">
+                                    Aug 2026 – Present
+                                </span>
+                                <p className="text-gray-400 text-sm mt-2">
+                                    Remote · Self-paced
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="space-y-5 text-gray-300 text-base md:text-lg leading-relaxed">
+
+                            <p>
+                                Currently developing my expertise in backend
+                                engineering and AI-powered application development
+                                through structured learning and practical technical
+                                exploration at FlyRank.
+                            </p>
+
+                            <div className="space-y-4">
+                                <div className="flex gap-3">
+                                    <FaServer className="text-cyan-400 mt-1 shrink-0" />
+                                    <p>
+                                        Exploring backend engineering concepts,
+                                        API development, server-side architecture,
+                                        and scalable application design.
+                                    </p>
+                                </div>
+
+                                <div className="flex gap-3">
+                                    <FaBrain className="text-cyan-400 mt-1 shrink-0" />
+                                    <p>
+                                        Learning AI engineering concepts,
+                                        LLM integration, and practical approaches
+                                        to building AI-powered backend systems.
+                                    </p>
+                                </div>
+
+                                <div className="flex gap-3">
+                                    <FaLaptopCode className="text-cyan-400 mt-1 shrink-0" />
+                                    <p>
+                                        Strengthening problem-solving skills
+                                        through technical resources, hands-on
+                                        exercises, and continuous learning.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="mt-8 pt-6 border-t border-gray-700 flex flex-wrap gap-3">
+                            {[
+                                "Python",
+                                "Backend Engineering",
+                                "REST APIs",
+                                "FastAPI",
+                                "AI Engineering",
+                                "LLMs"
+                            ].map((skill, index) => (
+                                <span
+                                    key={index}
+                                    className="px-4 py-2 bg-cyan-950/70 text-cyan-300 border border-cyan-800 rounded-full text-sm"
+                                >
+                                    {skill}
+                                </span>
+                            ))}
+                        </div>
+
                     </motion.div>
                 </div>
             </div>

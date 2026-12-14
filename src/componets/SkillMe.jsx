@@ -1,71 +1,215 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { FaHtml5, FaCss3Alt, FaJs, FaReact, FaJava, FaNodeJs } from "react-icons/fa";
-import { SiMongodb, SiExpress, SiFirebase, SiCplusplus, SiTailwindcss, SiDaisyui } from "react-icons/si";
-import "aos/dist/aos.css";
 
-const skills = [
-  { name: "HTML", icon: <FaHtml5 className="text-orange-500 text-5xl" /> },
-  { name: "Tailwind CSS", icon: <SiTailwindcss className="text-teal-400 text-5xl" /> },
-  { name: "JavaScript", icon: <FaJs className="text-yellow-400 text-5xl" /> },
-  { name: "React", icon: <FaReact className="text-blue-500 text-5xl" /> },
-  { name: "Node.js", icon: <FaNodeJs className="text-green-500 text-5xl" /> },
-  { name: "MongoDB", icon: <SiMongodb className="text-green-400 text-5xl" /> },
-  { name: "Express.js", icon: <SiExpress className="text-gray-300 text-5xl" /> },
-  { name: "Firebase", icon: <SiFirebase className="text-yellow-500 text-5xl" /> },
-  { name: "C++", icon: <SiCplusplus className="text-blue-600 text-5xl" /> },
-  { name: "Java", icon: <FaJava className="text-red-600 text-5xl" /> },
-  { name: "DaisyUI", icon: <SiDaisyui className="text-pink-400 text-5xl" /> },
+import {
+  FaCode,
+  FaLaptopCode,
+  FaDatabase,
+  FaServer,
+  FaBrain,
+  FaRobot,
+  FaDocker,
+  FaLinux,
+  FaGitAlt,
+  FaGithub,
+  FaCloud,
+  FaTools,
+  FaNetworkWired,
+  FaLock,
+  FaTerminal,
+  FaJava,
+  FaPython,
+  FaJs,
+  FaReact,
+  FaNodeJs,
+  FaFire,
+  FaLayerGroup,
+} from "react-icons/fa";
+
+const skillsData = [
+  {
+    title: "Programming Languages",
+    icon: <FaCode />,
+    skills: [
+      { name: "C++", icon: <FaCode /> },
+      { name: "Java", icon: <FaJava /> },
+      { name: "JavaScript", icon: <FaJs /> },
+      { name: "Python", icon: <FaPython /> },
+      { name: "SQL", icon: <FaDatabase /> },
+    ],
+  },
+  {
+    title: "Frontend Development",
+    icon: <FaLaptopCode />,
+    skills: [
+      { name: "React", icon: <FaReact /> },
+      { name: "Next.js", icon: <FaLayerGroup /> },
+      { name: "Tailwind CSS", icon: <FaFire /> },
+      { name: "DaisyUI", icon: <FaLayerGroup /> },
+    ],
+  },
+  {
+    title: "Backend & Database",
+    icon: <FaServer />,
+    skills: [
+      { name: "Node.js", icon: <FaNodeJs /> },
+      { name: "Express.js", icon: <FaServer /> },
+      { name: "FastAPI", icon: <FaNetworkWired /> },
+      { name: "PostgreSQL", icon: <FaDatabase /> },
+      { name: "MongoDB", icon: <FaDatabase /> },
+      { name: "MySQL", icon: <FaDatabase /> },
+      { name: "Redis", icon: <FaDatabase /> },
+    ],
+  },
+  {
+    title: "AI & Generative AI",
+    icon: <FaBrain />,
+    skills: [
+      { name: "RAG", icon: <FaBrain /> },
+      { name: "Google Gemini API", icon: <FaRobot /> },
+      { name: "Qdrant", icon: <FaDatabase /> },
+      { name: "LangChain", icon: <FaLayerGroup /> },
+    ],
+  },
+  {
+    title: "DevOps & Operating Systems",
+    icon: <FaTerminal />,
+    skills: [
+      { name: "Docker", icon: <FaDocker /> },
+      { name: "Linux", icon: <FaLinux /> },
+      { name: "Ubuntu", icon: <FaLinux /> },
+      { name: "Kali Linux", icon: <FaLinux /> },
+    ],
+  },
+  {
+    title: "Tools & Cloud",
+    icon: <FaTools />,
+    skills: [
+      { name: "Git", icon: <FaGitAlt /> },
+      { name: "GitHub", icon: <FaGithub /> },
+      { name: "Vercel", icon: <FaCloud /> },
+      { name: "Render", icon: <FaCloud /> },
+      { name: "Railway", icon: <FaCloud /> },
+      { name: "Firebase", icon: <FaFire /> },
+      { name: "Supabase", icon: <FaDatabase /> },
+      { name: "Postman", icon: <FaNetworkWired /> },
+    ],
+  },
+  {
+    title: "Core Concepts",
+    icon: <FaLock />,
+    skills: [
+      { name: "REST APIs", icon: <FaNetworkWired /> },
+      { name: "SSE", icon: <FaServer /> },
+      { name: "JWT", icon: <FaLock /> },
+      { name: "Data Structures", icon: <FaCode /> },
+      { name: "Algorithms", icon: <FaBrain /> },
+    ],
+  },
 ];
+
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12,
+    },
+  },
+};
+
+const cardVariants = {
+  hidden: {
+    opacity: 0,
+    y: 30,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.5,
+      ease: "easeOut",
+    },
+  },
+};
 
 const SkillMe = () => {
   return (
     <section
-      className="bg-gradient-to-r from-gray-900 via-gray-800 to-black py-16 md:py-24 text-white"
       id="skills"
+      className="w-full min-h-screen bg-[#0a0a0a] text-white py-20 px-5 md:px-10"
     >
-      <div className="container mx-auto px-6 md:px-12">
-        <div className="text-center mb-12">
-          <motion.h2
-            className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-teal-400 to-blue-400 bg-clip-text text-transparent"
-            initial="hidden"
-            whileInView="visible"
-            animate={{ opacity: [0, 1] }}
-            transition={{ duration: 1 }}
-          >
-            My Skills
-          </motion.h2>
-          <motion.p
-            className="mt-4 text-lg md:text-xl text-gray-300"
-            initial="hidden"
-            whileInView="visible"
-            animate={{ opacity: [0, 1] }}
-            transition={{ duration: 1, delay: 0.2 }}
-          >
-            Here are the technologies and tools I am proficient with:
-          </motion.p>
-        </div>
+      <div className="max-w-7xl mx-auto">
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-          {skills.map((skill, index) => (
+        {/* Section Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: -25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
+        >
+          <p className="text-red-500 uppercase tracking-[0.3em] text-sm font-semibold mb-3">
+            What I Know
+          </p>
+
+          <h2 className="text-4xl md:text-5xl font-bold mb-5">
+            My <span className="text-red-500">Skills</span>
+          </h2>
+
+          <div className="w-20 h-1 bg-red-500 mx-auto rounded-full"></div>
+
+          <p className="text-gray-400 mt-6 max-w-2xl mx-auto leading-relaxed">
+            Technologies and tools I use to build full-stack applications,
+            develop AI-powered solutions, and solve technical problems.
+          </p>
+        </motion.div>
+
+        {/* Skills Grid */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          {skillsData.map((category, index) => (
             <motion.div
               key={index}
-              className="bg-gray-800 rounded-lg p-6 shadow-lg flex flex-col items-center"
-              animate={{
-                x: [0, -20, 20, 0], 
-              }}
-              transition={{
-                duration: 3, 
-                repeat: Infinity, 
-                ease: "easeInOut", 
-                delay: index * 0.1, 
-              }}
+              variants={cardVariants}
+              whileHover={{ y: -6 }}
+              className="bg-[#141414] border border-gray-800 rounded-xl p-6 hover:border-red-500/50 transition-all duration-300 shadow-lg"
             >
-              {skill.icon}
-              <h3 className="mt-4 text-xl font-semibold">{skill.name}</h3>
+              {/* Category Title */}
+              <div className="flex items-center gap-3 mb-6">
+                <div className="text-red-500 text-2xl">
+                  {category.icon}
+                </div>
+
+                <h3 className="text-lg font-semibold text-white">
+                  {category.title}
+                </h3>
+              </div>
+
+              {/* Individual Skills */}
+              <div className="flex flex-wrap gap-3">
+                {category.skills.map((skill, skillIndex) => (
+                  <motion.div
+                    key={skillIndex}
+                    whileHover={{ scale: 1.05 }}
+                    className="flex items-center gap-2 px-3 py-2 bg-[#202020] border border-gray-700 rounded-lg text-sm text-gray-300 hover:text-white hover:border-red-500/60 hover:bg-red-500/10 transition-all duration-300"
+                  >
+                    <span className="text-red-400 text-base">
+                      {skill.icon}
+                    </span>
+
+                    <span>{skill.name}</span>
+                  </motion.div>
+                ))}
+              </div>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
+
       </div>
     </section>
   );

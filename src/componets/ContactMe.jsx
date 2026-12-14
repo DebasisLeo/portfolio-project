@@ -128,11 +128,11 @@ const ContactMe = () => {
             <ul className="text-gray-300 space-y-4">
               <li className="flex items-center space-x-3">
                 <FaPhoneAlt className="text-teal-400" />
-                <span>01777947046</span>
+                <span>+880 1777947046 / +880 1353092634</span>
               </li>
               <li className="flex items-center space-x-3">
                 <FaWhatsapp className="text-teal-400" />
-                <span>01777947046</span>
+                <span>+880 1777947046</span>
               </li>
               <li className="flex items-center space-x-3">
                 <FaEnvelope className="text-teal-400" />
